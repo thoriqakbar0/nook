@@ -5,64 +5,47 @@
 </p>
 
 <p align="center">
-  <strong>Open-source, privacy-first macOS break reminders for a calmer work rhythm</strong>
+  <strong>Break reminders in the macOS menu bar</strong>
 </p>
 
-Nook is a native menu bar app for macOS that helps you take screen breaks without accounts, subscriptions, or cloud syncing.
+There’s a small difficulty with writing an application to remind me to get up from my desk. I’m quite capable of getting up from my desk without being reminded.
 
-> Nook is in active development and should be treated as early alpha software. UI details, contributor workflows, and local setup may still change as the app is being hardened.
+Suppose I get back from lunch and the first thing I see on my Mac is a suggestion that I take a break. What have I just been doing?
+
+Nook is my attempt at a break timer which gives me credit for the breaks I take of my own accord. The setting I’d try first is the idle reset.
+
+> Nook is in early alpha. You’ll need to build it from source, and the interface and setup instructions may change.
 
 [Quick Start](#quick-start) · [What Nook Is](#what-nook-is) · [Why Nook Exists](#why-nook-exists) · [What It Feels Like](#what-it-feels-like) · [Current Capabilities](#current-capabilities) · [Repository Map](#repository-map) · [Contributing](#contributing) · [Support](#support)
 
 ## What Nook Is
 
-Nook is a native SwiftUI menu bar app for screen-break reminders on macOS.
-
-It keeps track of your break rhythm locally, offers short and long breaks, and adds lightweight context-aware pause behavior so reminders can stay useful without feeling overly disruptive during focused work.
+It’s a SwiftUI app in the menu bar. I can ask for a little notice before the break window comes up. I generally want enough time to finish the sentence I’m in the middle of.
 
 ## Why Nook Exists
 
-Healthy break reminders should be available without a paywall, account system, or opaque syncing model.
-
-Nook is being built as a community-owned, privacy-first alternative in this category: small, local-first, and understandable from the inside out.
+It seems a bit much to have to open an account, take out a subscription or tell a server when I last got up from my chair in order to be reminded to do it again. I can keep the necessary information on the Mac.
 
 ## What It Feels Like
 
-In day-to-day use, Nook is meant to stay quiet until it is helpful:
-
-1. You launch Nook and it lives in the menu bar.
-2. It keeps time for your next break locally.
-3. It gives you a heads-up reminder before the break starts.
-4. It shows a full break overlay when it is time to pause.
-5. You can postpone, skip, end early, or pause reminders depending on the current state and settings.
-
-The goal is not to create a complicated wellness platform. The goal is to make taking small breaks on macOS feel simple and sustainable.
+It occurs to me that in the course of demonstrating Nook to somebody I’m quite likely to put the application I’m showing them in full screen. If I’ve asked Nook to wait until I come out of full screen, I’m in for a fairly uneventful demonstration. Have a look at the smart pause setting if you’re wondering where your reminder’s got to.
 
 ## Current Capabilities
 
-Nook currently provides:
+| When | What I can do |
+| --- | --- |
+| At login | Start Nook automatically and set office hours. |
+| Before a short or long break | Get a heads-up, put the break off or skip it. |
+| During a break | End it early. |
+| Between breaks | Pause and resume the clock from the menu bar. |
 
-- a native macOS menu bar app in SwiftUI
-- a scheduler core in `NookKit`
-- short and long breaks
-- heads-up reminder panels
-- a break overlay window
-- postpone, skip, early end, and manual pause or resume controls
-- office hours, idle reset, and launch-at-login wiring
-- smart pause for full-screen focus
-- versioned local JSON settings
+The part that works out when I’m next due a break is in `NookKit`. The settings are versioned JSON.
 
 ## Quick Start
 
-The current path is source build only. There is no packaged or notarized public release yet.
+I haven’t put together a release you can download yet. To try the app you’ll need a Mac running macOS 13 or later and a current Swift toolchain. I’d install the full Xcode if you intend to run the tests as well.
 
-Requirements:
-
-- macOS 13 or newer
-- a current Swift toolchain
-- a full Xcode installation for the best local development experience
-
-Build the app:
+From the directory with the Swift package, build Nook with
 
 ```bash
 swift build
@@ -90,11 +73,7 @@ swift test
 
 ## Known Limitations
 
-- source build and developer setup are required today
-- there is no notarized app bundle, packaged release, or Homebrew install yet
-- screenshots and demo assets are not included in the README yet
-- packaging and release distribution are still future work rather than current deliverables
-- the contributor-facing test workflow still needs cleanup
+In case the presence of a `packaging/` directory has sent you looking for a download, I haven’t got that far yet. There’s no packaged release, notarized build or Homebrew formula. You’ll have to build from source. I’ve yet to put screenshots in here and there’s some tidying up to do on the tests for contributors.
 
 ## Repository Map
 
@@ -106,33 +85,24 @@ swift test
 
 ## Contributing
 
-Contributions are welcome, especially around scheduler behavior, macOS polish, onboarding, and documentation.
+For a bug in the timer I’d be grateful for two figures in the GitHub issue, how long you were away and how long you’d set the idle reset for. Feature requests go there too.
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md) for local setup expectations and contribution guidelines. If you find a bug or want to propose a feature, open an issue or feature request in GitHub.
+[Contributing to the scheduler, the Mac app and the docs](CONTRIBUTING.md)
 
 ## Support
 
-If you want to support ongoing maintenance, see [SUPPORT.md](SUPPORT.md).
+[SUPPORT.md](SUPPORT.md)
 
 ## Privacy
 
-Nook stores its settings locally in Application Support and does not send data to a server.
+Settings stay in Application Support on your Mac. Nook sends nothing to a server.
 
 ## Roadmap
 
-### Near term
-
-- polish the reminder and break overlay interactions
-- improve keyboard accessibility and labeling
-- strengthen smart timing beyond the current MVP
-- tighten the public contributor workflow
-
-### Later
-
-- additional smart pause providers such as meetings and video contexts
-- AppleScript or Shortcuts support
-- Focus Filters integration
-- notarized distribution and release packaging
+| When | What I’d like to get to |
+| --- | --- |
+| Near term | Keyboard access, labels, the reminder and break windows, timing and a simpler way to contribute |
+| Later | Pause during meetings and videos, AppleScript or Shortcuts, Focus Filters and a notarized download |
 
 ## License
 
